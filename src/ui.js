@@ -21,6 +21,8 @@
   const messageEl = document.getElementById("message");
   const resetBtn = document.getElementById("reset-btn");
 
+  if (!boardEl) return;
+
   function render() {
     boardEl.innerHTML = "";
     for (let r = 0; r < BOARD_SIZE; r++) {

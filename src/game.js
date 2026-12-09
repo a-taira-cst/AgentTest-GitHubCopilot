@@ -123,19 +123,21 @@ function resetGameState(state) {
   };
 }
 
-module.exports = {
-  BOARD_SIZE,
-  EMPTY,
-  BLACK,
-  WHITE,
-  createInitialBoard,
-  getFlippableDiscs,
-  getValidMoves,
-  countDiscs,
-  applyMove,
-  createGameState,
-  resetGameState,
-};
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    BOARD_SIZE,
+    EMPTY,
+    BLACK,
+    WHITE,
+    createInitialBoard,
+    getFlippableDiscs,
+    getValidMoves,
+    countDiscs,
+    applyMove,
+    createGameState,
+    resetGameState,
+  };
+}
 
 if (typeof window !== "undefined") {
   window.OthelloGame = {
