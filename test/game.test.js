@@ -25,7 +25,7 @@ test("初期状態から (2, 3) に黒を置くと (3, 3) の白が反転して�
   assert.equal(next.currentPlayer, WHITE);
 });
 
-// 穴: 斜め反転・不正な着手・パス・勝敗判定・リセットのテストがまだありません
+
 test("リセット後に初期盤面へ戻る", () => {
   const initial = createGameState();
   const moved = applyMove(initial, 2, 3);

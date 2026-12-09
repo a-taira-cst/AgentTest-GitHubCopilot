@@ -1,4 +1,4 @@
-// 簡易UI描画（意図的にパス通知や勝敗表示・合法手ハイライトが簡素／未完全です）
+// 簡易UI描画
 
 (function () {
   if (typeof document === "undefined" || !window.OthelloGame) return;

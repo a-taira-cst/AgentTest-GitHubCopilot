@@ -1,4 +1,4 @@
-// オセロ（リバーシ）コアロジック（意図的にいくつかの穴を残しています）
+// オセロ（リバーシ）コアロジック
 
 const BOARD_SIZE = 8;
 const EMPTY = 0;
@@ -25,7 +25,7 @@ function getOpponent(player) {
   return player === BLACK ? WHITE : BLACK;
 }
 
-// 穴1: 横・縦（4方向）しか見ておらず、斜め4方向（[-1,-1], [-1,1], [1,-1], [1,1]）が抜けています
+
 const DIRECTIONS = [
   [-1, 0],
   [1, 0],
@@ -84,10 +84,6 @@ function countDiscs(board) {
   return { black, white };
 }
 
-// 穴2・穴3:
-// - flippable が空（置けないマス）でもそのまま石を置いてしまう
-// - 次の手番に合法手がない場合のパス処理がない
-// - ゲーム終了・勝敗判定（isGameOver / winner）を返していない
 function applyMove(state, row, col) {
   const nextBoard = state.board.map((r) => [...r]);
   const flippable = getFlippableDiscs(nextBoard, row, col, state.currentPlayer);
@@ -115,7 +111,6 @@ function createGameState() {
   };
 }
 
-// 穴4: 盤面だけ作り直しており、currentPlayer や isGameOver / winner / lastAction が初期化されない
 function resetGameState(state) {
   return {
     ...state,
