@@ -1,0 +1,9 @@
+{
+  "name": "othello-benchmark-base",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Flawed Othello starter project for AI coding agent comparison",
+  "scripts": {
+    "test": "node --test"
+  }
+}

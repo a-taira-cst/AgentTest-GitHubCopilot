@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Othello Benchmark Base</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 24px;
+      background: #f5f5f5;
+      color: #222;
+    }
+    .controls {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 48px);
+      gap: 2px;
+      background: #1b5e20;
+      padding: 6px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .cell {
+      width: 48px;
+      height: 48px;
+      background: #2e7d32;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .disc {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+    .disc.black {
+      background: #111;
+    }
+    .disc.white {
+      background: #fff;
+      border: 1px solid #ccc;
+    }
+    .status {
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>オセロ（ベンチマーク用ベース）</h1>
+  <div class="controls">
+    <button id="reset-btn" type="button">リセット</button>
+    <span id="score">黒: 2 / 白: 2</span>
+  </div>
+  <div id="board" class="board" aria-label="オセロ盤面"></div>
+  <div class="status">
+    <div id="turn">現在の手番: 黒</div>
+    <div id="message">状態: 進行中</div>
+  </div>
+
+  <script src="./src/game.js"></script>
+  <script src="./src/ui.js"></script>
+</body>
+</html>
