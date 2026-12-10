@@ -18,23 +18,41 @@ function createInitialBoard() {
 }
 
 function isInsideBoard(row, col) {
-  return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
+  return (
+    Number.isInteger(row) &&
+    Number.isInteger(col) &&
+    row >= 0 &&
+    row < BOARD_SIZE &&
+    col >= 0 &&
+    col < BOARD_SIZE
+  );
 }
 
 function getOpponent(player) {
-  return player === BLACK ? WHITE : BLACK;
+  if (player === BLACK) return WHITE;
+  if (player === WHITE) return BLACK;
+  return null;
 }
-
 
 const DIRECTIONS = [
   [-1, 0],
   [1, 0],
   [0, -1],
   [0, 1],
+  [-1, -1],
+  [-1, 1],
+  [1, -1],
+  [1, 1],
 ];
 
 function getFlippableDiscs(board, row, col, player) {
-  if (!isInsideBoard(row, col) || board[row][col] !== EMPTY) {
+  if (
+    !Array.isArray(board) ||
+    !isInsideBoard(row, col) ||
+    getOpponent(player) === null ||
+    !Array.isArray(board[row]) ||
+    board[row][col] !== EMPTY
+  ) {
     return [];
   }
 
@@ -61,6 +79,8 @@ function getFlippableDiscs(board, row, col, player) {
 }
 
 function getValidMoves(board, player) {
+  if (!Array.isArray(board) || getOpponent(player) === null) return [];
+
   const moves = [];
   for (let r = 0; r < BOARD_SIZE; r++) {
     for (let c = 0; c < BOARD_SIZE; c++) {
@@ -85,19 +105,46 @@ function countDiscs(board) {
 }
 
 function applyMove(state, row, col) {
-  const nextBoard = state.board.map((r) => [...r]);
-  const flippable = getFlippableDiscs(nextBoard, row, col, state.currentPlayer);
+  if (!state || state.isGameOver || !state.board) return state;
 
+  const player = state.currentPlayer;
+  const flippable = getFlippableDiscs(state.board, row, col, player);
+  if (flippable.length === 0) return state;
+
+  const nextBoard = state.board.map((r) => [...r]);
   nextBoard[row][col] = state.currentPlayer;
   for (const [r, c] of flippable) {
     nextBoard[r][c] = state.currentPlayer;
   }
 
-  return {
+  const opponent = getOpponent(player);
+  const moveDescription = `Placed disc at (${row}, ${col})`;
+  const nextState = {
     ...state,
     board: nextBoard,
-    currentPlayer: getOpponent(state.currentPlayer),
-    lastAction: `Placed disc at (${row}, ${col})`,
+    currentPlayer: opponent,
+    lastAction: moveDescription,
+  };
+
+  if (getValidMoves(nextBoard, opponent).length > 0) return nextState;
+
+  if (getValidMoves(nextBoard, player).length > 0) {
+    return {
+      ...nextState,
+      currentPlayer: player,
+      lastAction: `${moveDescription}. ${opponent === BLACK ? "Black" : "White"} has no legal moves; ${player === BLACK ? "Black" : "White"} plays again.`,
+    };
+  }
+
+  const { black, white } = countDiscs(nextBoard);
+  const winner = black > white ? BLACK : white > black ? WHITE : null;
+  return {
+    ...nextState,
+    isGameOver: true,
+    winner,
+    lastAction: winner === null
+      ? "Game over. The game is a draw."
+      : `Game over. ${winner === BLACK ? "Black" : "White"} wins.`,
   };
 }
 
@@ -111,11 +158,8 @@ function createGameState() {
   };
 }
 
-function resetGameState(state) {
-  return {
-    ...state,
-    board: createInitialBoard(),
-  };
+function resetGameState() {
+  return createGameState();
 }
 
 if (typeof module !== "undefined" && module.exports) {
